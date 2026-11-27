@@ -1,0 +1,76 @@
+历史任务清单（已完成）：以下九项已由当前工程证明，最终构建与审计见 verification.json。此文件保留原任务接口作为记录。
+
+FeynmanCheckerboard: exact theorem interfaces, ALL NINE IMPLEMENTED.
+Context: import FeynmanCheckerboard; open scoped BigOperators; open FeynmanCheckerboard.
+The signatures below are an API reference, not a standalone Lean compilation unit.
+Proof bodies are in FeynmanCheckerboard/{Parity,Ratio,Moments,SumBounds,Signs,Phase,Main}.lean.
+D_eq_coeff, threshold_halving and counterexample_d_zero remain proved in Basic.lean.
+Final build and axiom audit: passed; see verification.json, build.log and audit.log.
+
+-- Lemma 2: eps = 0 or 1, including all small m via zero extension.
+theorem parity_factorization (m d eps : ℕ) (heps : eps ≤ 1) :
+    (D (2 * m + eps + 1) d : ℚ) =
+      (-1 : ℚ) ^ (m + eps) *
+        (Nat.choose (2 * m + eps) m : ℚ) * S m d eps
+
+-- Lemma 3
+theorem ratio_estimates (m r eps : ℕ)
+    (heps : eps ≤ 1) (hm : 0 < m) (hr : r ≤ m) :
+    (ratio m r eps =
+      ∏ j ∈ Finset.range r,
+        ((m : ℚ) - (j : ℚ)) /
+          ((m : ℚ) + (j : ℚ) + (eps : ℚ) + 1)) ∧
+    (0 ≤ 1 - ratio m r eps ∧
+      1 - ratio m r eps ≤ 2 * (r : ℚ) ^ 2 / (m : ℚ)) ∧
+    (0 ≤ ratio m r eps - 1 +
+        (r : ℚ) * ((r : ℚ) + (eps : ℚ)) / (m : ℚ) ∧
+      ratio m r eps - 1 +
+        (r : ℚ) * ((r : ℚ) + (eps : ℚ)) / (m : ℚ) ≤
+          6 * (r : ℚ) ^ 4 / (m : ℚ) ^ 2)
+
+-- Lemma 4: all arithmetic, including d - 2, is in the integers.
+theorem moment_data (d : ℕ) :
+    (8 * E d = (d : ℤ) * A d - (d : ℤ) ^ 2 * C d) ∧
+    (8 * O d = ((d : ℤ) - 2) * C d + (d : ℤ) ^ 2 * A d) ∧
+    (A d = (16 : ℤ) ^ (d / 8) * baseA (d % 8)) ∧
+    (C d = (16 : ℤ) ^ (d / 8) * baseC (d % 8))
+
+-- Lemma 5
+theorem sum_error_bounds (m d eps : ℕ)
+    (heps : eps ≤ 1) (hm : 0 < m) (hdm : d ≤ m) :
+    |S m d eps - (phase d eps : ℚ)| ≤
+        (2 : ℚ) ^ (d + 1) * (d : ℚ) ^ 2 / (m : ℚ) ∧
+    |S m d eps - (phase d eps : ℚ) +
+        (moment d eps : ℚ) / (m : ℚ)| ≤
+          (H d : ℚ) / (m : ℚ) ^ 2
+
+-- Lemma 6
+theorem normalized_signs (m d eps : ℕ)
+    (heps : eps ≤ 1) (hd : 1 ≤ d) (hm : H d < m) :
+    0 < (leading d eps : ℚ) * S m d eps
+
+-- Lemma 7
+theorem phase_mod8 (m d eps : ℕ)
+    (heps : eps ≤ 1) (hd : 1 ≤ d) :
+    (0 < (-1 : ℤ) ^ (m + eps) * leading d eps) ↔
+      (2 * (2 * m + eps + 1) + d) % 8 ∈
+        ({1, 2, 3, 4} : Finset ℕ)
+
+-- Main proof obligation: nonzero plus the positive-sign characterization.
+theorem main_sign_and_nonzero (d w : ℕ)
+    (hd : 1 ≤ d) (hw : B d < w) :
+    D w d ≠ 0 ∧
+      (D w d > 0 ↔
+        (2 * w + d) % 8 ∈ ({1, 2, 3, 4} : Finset ℕ))
+
+-- Required public interface, derived from main_sign_and_nonzero.
+theorem main_sign_pattern (d w : ℕ)
+    (hd : 1 ≤ d) (hw : B d < w) :
+    D w d > 0 ↔
+      (2 * w + d) % 8 ∈ ({1, 2, 3, 4} : Finset ℕ)
+
+-- Negative-sign interface, also derived from nonzero and residue complement.
+theorem main_negative_pattern (d w : ℕ)
+    (hd : 1 ≤ d) (hw : B d < w) :
+    D w d < 0 ↔
+      (2 * w + d) % 8 ∈ ({0, 5, 6, 7} : Finset ℕ)

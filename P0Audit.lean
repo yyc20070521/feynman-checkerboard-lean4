@@ -1,0 +1,53 @@
+module
+
+import FeynmanCheckerboard.OptimalThreshold.Certificates
+import FeynmanCheckerboard.OptimalThreshold.Bridge
+import FeynmanCheckerboard.IntegralTail
+
+#print axioms FeynmanCheckerboard.threshold_exists
+#print axioms FeynmanCheckerboard.wMin_spec
+#print axioms FeynmanCheckerboard.wMin_le
+#print axioms FeynmanCheckerboard.wMin_le_old_bound
+#print axioms FeynmanCheckerboard.failure_le_wMin
+#print axioms FeynmanCheckerboard.wMin_is_failure
+#print axioms FeynmanCheckerboard.wMin_eq_of_certificate
+#print axioms FeynmanCheckerboard.positive_coeff_sum
+#print axioms FeynmanCheckerboard.threshold_of_polynomial_certificate
+#print axioms FeynmanCheckerboard.quadratic_halving
+#print axioms FeynmanCheckerboard.quadratic_threshold_of_normalized
+#print axioms FeynmanCheckerboard.quadratic_wMin_of_normalized
+#print axioms FeynmanCheckerboard.octant_sign
+#print axioms FeynmanCheckerboard.quadratic_lower_of_witness
+#print axioms FeynmanCheckerboard.sharp_position_of_tail_and_witness
+#print axioms FeynmanCheckerboard.OptimalThreshold.sufficient_old
+#print axioms FeynmanCheckerboard.OptimalThreshold.sufficient_exists
+#print axioms FeynmanCheckerboard.OptimalThreshold.wMin_sufficient
+#print axioms FeynmanCheckerboard.OptimalThreshold.wMin_le
+#print axioms FeynmanCheckerboard.OptimalThreshold.sufficient_iff_wMin_le
+#print axioms FeynmanCheckerboard.OptimalThreshold.wMin_le_old
+#print axioms FeynmanCheckerboard.OptimalThreshold.bad_width_le_wMin
+#print axioms FeynmanCheckerboard.OptimalThreshold.last_bad_width
+#print axioms FeynmanCheckerboard.OptimalThreshold.wMin_eq_of_certificate
+#print axioms FeynmanCheckerboard.OptimalThreshold.GoodWidth_negative
+#print axioms FeynmanCheckerboard.OptimalThreshold.quadratic_width_to_index
+#print axioms FeynmanCheckerboard.OptimalThreshold.candidate_index_bounds
+#print axioms FeynmanCheckerboard.OptimalThreshold.candidate_width_lower
+#print axioms FeynmanCheckerboard.OptimalThreshold.lower_bound_of_candidate_failure
+#print axioms FeynmanCheckerboard.OptimalThreshold.ratio_product_total
+#print axioms FeynmanCheckerboard.OptimalThreshold.commonDen_pos
+#print axioms FeynmanCheckerboard.OptimalThreshold.clear_ratio
+#print axioms FeynmanCheckerboard.OptimalThreshold.S_clear_denominator
+#print axioms FeynmanCheckerboard.OptimalThreshold.positive_coeff_sum
+#print axioms FeynmanCheckerboard.OptimalThreshold.eval_clearedPoly
+#print axioms FeynmanCheckerboard.OptimalThreshold.normalized_sign_of_polynomial_certificate
+#print axioms FeynmanCheckerboard.OptimalThreshold.sufficient_of_parity_tails
+#print axioms FeynmanCheckerboard.OptimalThreshold.goodWidth_iff_good
+#print axioms FeynmanCheckerboard.OptimalThreshold.sufficient_iff_isThreshold
+#print axioms FeynmanCheckerboard.OptimalThreshold.wMin_eq_public
+#print axioms FeynmanCheckerboard.OptimalThreshold.B_quad_eq_public
+#print axioms FeynmanCheckerboard.isThreshold_iff_wMin_le
+#print axioms FeynmanCheckerboard.tail_numerical_bound
+#print axioms FeynmanCheckerboard.gaussian_tail_integral_le
+#print axioms FeynmanCheckerboard.gaussian_tail_dominates_integral
+#print axioms FeynmanCheckerboard.tail_lt_main_budget
+#print axioms FeynmanCheckerboard.four_tail_lt_real_budget

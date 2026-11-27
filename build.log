@@ -1,0 +1,312 @@
+ℹ [9060/9124] Replayed standalone.FeynmanCheckerboard
+info: standalone/FeynmanCheckerboard.lean:1102:0: FeynmanCheckerboard.D_eq_coeff (w d : ℕ) (hw : 1 ≤ w) :
+  FeynmanCheckerboard.D w d = ((1 - Polynomial.X ^ 2) ^ (w - 1) * (1 - Polynomial.X) ^ d).coeff (w - 1)
+info: standalone/FeynmanCheckerboard.lean:1103:0: FeynmanCheckerboard.counterexample_d_zero (k : ℕ) : FeynmanCheckerboard.D (4 * k + 2) 0 = 0 ∧ 2 * (4 * k + 2) % 8 = 4
+info: standalone/FeynmanCheckerboard.lean:1104:0: FeynmanCheckerboard.parity_factorization (m d eps : ℕ) (heps : eps ≤ 1) :
+  ↑(FeynmanCheckerboard.D (2 * m + eps + 1) d) =
+    (-1) ^ (m + eps) * ↑((2 * m + eps).choose m) * FeynmanCheckerboard.S m d eps
+info: standalone/FeynmanCheckerboard.lean:1105:0: FeynmanCheckerboard.ratio_estimates (m r eps : ℕ) (heps : eps ≤ 1) (hm : 0 < m) (hr : r ≤ m) :
+  FeynmanCheckerboard.ratio m r eps = ∏ j ∈ Finset.range r, (↑m - ↑j) / (↑m + ↑j + ↑eps + 1) ∧
+    (0 ≤ 1 - FeynmanCheckerboard.ratio m r eps ∧ 1 - FeynmanCheckerboard.ratio m r eps ≤ 2 * ↑r ^ 2 / ↑m) ∧
+      0 ≤ FeynmanCheckerboard.ratio m r eps - 1 + ↑r * (↑r + ↑eps) / ↑m ∧
+        FeynmanCheckerboard.ratio m r eps - 1 + ↑r * (↑r + ↑eps) / ↑m ≤ 6 * ↑r ^ 4 / ↑m ^ 2
+info: standalone/FeynmanCheckerboard.lean:1106:0: FeynmanCheckerboard.moment_data (d : ℕ) :
+  8 * FeynmanCheckerboard.E d = ↑d * FeynmanCheckerboard.A d - ↑d ^ 2 * FeynmanCheckerboard.C d ∧
+    8 * FeynmanCheckerboard.O d = (↑d - 2) * FeynmanCheckerboard.C d + ↑d ^ 2 * FeynmanCheckerboard.A d ∧
+      FeynmanCheckerboard.A d = 16 ^ (d / 8) * FeynmanCheckerboard.baseA (d % 8) ∧
+        FeynmanCheckerboard.C d = 16 ^ (d / 8) * FeynmanCheckerboard.baseC (d % 8)
+info: standalone/FeynmanCheckerboard.lean:1107:0: FeynmanCheckerboard.sum_error_bounds (m d eps : ℕ) (heps : eps ≤ 1) (hm : 0 < m) (hdm : d ≤ m) :
+  |FeynmanCheckerboard.S m d eps - ↑(FeynmanCheckerboard.phase d eps)| ≤ 2 ^ (d + 1) * ↑d ^ 2 / ↑m ∧
+    |FeynmanCheckerboard.S m d eps - ↑(FeynmanCheckerboard.phase d eps) + ↑(FeynmanCheckerboard.moment d eps) / ↑m| ≤
+      ↑(FeynmanCheckerboard.H d) / ↑m ^ 2
+info: standalone/FeynmanCheckerboard.lean:1108:0: FeynmanCheckerboard.normalized_signs (m d eps : ℕ) (heps : eps ≤ 1) (hd : 1 ≤ d) (hm : FeynmanCheckerboard.H d < m) :
+  0 < ↑(FeynmanCheckerboard.leading d eps) * FeynmanCheckerboard.S m d eps
+info: standalone/FeynmanCheckerboard.lean:1109:0: FeynmanCheckerboard.phase_mod8 (m d eps : ℕ) (heps : eps ≤ 1) (hd : 1 ≤ d) :
+  0 < (-1) ^ (m + eps) * FeynmanCheckerboard.leading d eps ↔ (2 * (2 * m + eps + 1) + d) % 8 ∈ {1, 2, 3, 4}
+info: standalone/FeynmanCheckerboard.lean:1110:0: FeynmanCheckerboard.main_sign_and_nonzero (d w : ℕ) (hd : 1 ≤ d) (hw : FeynmanCheckerboard.B d < w) :
+  FeynmanCheckerboard.D w d ≠ 0 ∧ (FeynmanCheckerboard.D w d > 0 ↔ (2 * w + d) % 8 ∈ {1, 2, 3, 4})
+info: standalone/FeynmanCheckerboard.lean:1111:0: FeynmanCheckerboard.main_sign_pattern (d w : ℕ) (hd : 1 ≤ d) (hw : FeynmanCheckerboard.B d < w) :
+  FeynmanCheckerboard.D w d > 0 ↔ (2 * w + d) % 8 ∈ {1, 2, 3, 4}
+info: standalone/FeynmanCheckerboard.lean:1112:0: FeynmanCheckerboard.main_negative_pattern (d w : ℕ) (hd : 1 ≤ d) (hw : FeynmanCheckerboard.B d < w) :
+  FeynmanCheckerboard.D w d < 0 ↔ (2 * w + d) % 8 ∈ {0, 5, 6, 7}
+info: standalone/FeynmanCheckerboard.lean:1113:0: 'FeynmanCheckerboard.D_eq_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: standalone/FeynmanCheckerboard.lean:1114:0: 'FeynmanCheckerboard.parity_factorization' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: standalone/FeynmanCheckerboard.lean:1115:0: 'FeynmanCheckerboard.ratio_estimates' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: standalone/FeynmanCheckerboard.lean:1116:0: 'FeynmanCheckerboard.moment_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: standalone/FeynmanCheckerboard.lean:1117:0: 'FeynmanCheckerboard.sum_error_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: standalone/FeynmanCheckerboard.lean:1118:0: 'FeynmanCheckerboard.normalized_signs' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: standalone/FeynmanCheckerboard.lean:1119:0: 'FeynmanCheckerboard.phase_mod8' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: standalone/FeynmanCheckerboard.lean:1120:0: 'FeynmanCheckerboard.main_sign_and_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: standalone/FeynmanCheckerboard.lean:1121:0: 'FeynmanCheckerboard.main_sign_pattern' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: standalone/FeynmanCheckerboard.lean:1122:0: 'FeynmanCheckerboard.main_negative_pattern' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: standalone/FeynmanCheckerboard.lean:1123:0: 'FeynmanCheckerboard.counterexample_d_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9082/9124] Replayed P0Audit
+info: P0Audit.lean:7:0: 'FeynmanCheckerboard.threshold_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: P0Audit.lean:8:0: 'FeynmanCheckerboard.wMin_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: P0Audit.lean:9:0: 'FeynmanCheckerboard.wMin_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: P0Audit.lean:10:0: 'FeynmanCheckerboard.wMin_le_old_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: P0Audit.lean:11:0: 'FeynmanCheckerboard.failure_le_wMin' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: P0Audit.lean:12:0: 'FeynmanCheckerboard.wMin_is_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: P0Audit.lean:13:0: 'FeynmanCheckerboard.wMin_eq_of_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: P0Audit.lean:14:0: 'FeynmanCheckerboard.positive_coeff_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: P0Audit.lean:15:0: 'FeynmanCheckerboard.threshold_of_polynomial_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: P0Audit.lean:16:0: 'FeynmanCheckerboard.quadratic_halving' depends on axioms: [propext, Quot.sound]
+info: P0Audit.lean:17:0: 'FeynmanCheckerboard.quadratic_threshold_of_normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: P0Audit.lean:18:0: 'FeynmanCheckerboard.quadratic_wMin_of_normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: P0Audit.lean:19:0: 'FeynmanCheckerboard.octant_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: P0Audit.lean:20:0: 'FeynmanCheckerboard.quadratic_lower_of_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: P0Audit.lean:21:0: 'FeynmanCheckerboard.sharp_position_of_tail_and_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: P0Audit.lean:22:0: 'FeynmanCheckerboard.OptimalThreshold.sufficient_old' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: P0Audit.lean:23:0: 'FeynmanCheckerboard.OptimalThreshold.sufficient_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: P0Audit.lean:24:0: 'FeynmanCheckerboard.OptimalThreshold.wMin_sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: P0Audit.lean:25:0: 'FeynmanCheckerboard.OptimalThreshold.wMin_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: P0Audit.lean:26:0: 'FeynmanCheckerboard.OptimalThreshold.sufficient_iff_wMin_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: P0Audit.lean:27:0: 'FeynmanCheckerboard.OptimalThreshold.wMin_le_old' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: P0Audit.lean:28:0: 'FeynmanCheckerboard.OptimalThreshold.bad_width_le_wMin' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: P0Audit.lean:29:0: 'FeynmanCheckerboard.OptimalThreshold.last_bad_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: P0Audit.lean:30:0: 'FeynmanCheckerboard.OptimalThreshold.wMin_eq_of_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: P0Audit.lean:31:0: 'FeynmanCheckerboard.OptimalThreshold.GoodWidth_negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: P0Audit.lean:32:0: 'FeynmanCheckerboard.OptimalThreshold.quadratic_width_to_index' depends on axioms: [propext, Quot.sound]
+info: P0Audit.lean:33:0: 'FeynmanCheckerboard.OptimalThreshold.candidate_index_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: P0Audit.lean:34:0: 'FeynmanCheckerboard.OptimalThreshold.candidate_width_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: P0Audit.lean:35:0: 'FeynmanCheckerboard.OptimalThreshold.lower_bound_of_candidate_failure' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: P0Audit.lean:36:0: 'FeynmanCheckerboard.OptimalThreshold.ratio_product_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: P0Audit.lean:37:0: 'FeynmanCheckerboard.OptimalThreshold.commonDen_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: P0Audit.lean:38:0: 'FeynmanCheckerboard.OptimalThreshold.clear_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: P0Audit.lean:39:0: 'FeynmanCheckerboard.OptimalThreshold.S_clear_denominator' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: P0Audit.lean:40:0: 'FeynmanCheckerboard.OptimalThreshold.positive_coeff_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: P0Audit.lean:41:0: 'FeynmanCheckerboard.OptimalThreshold.eval_clearedPoly' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: P0Audit.lean:42:0: 'FeynmanCheckerboard.OptimalThreshold.normalized_sign_of_polynomial_certificate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: P0Audit.lean:43:0: 'FeynmanCheckerboard.OptimalThreshold.sufficient_of_parity_tails' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: P0Audit.lean:44:0: 'FeynmanCheckerboard.OptimalThreshold.goodWidth_iff_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: P0Audit.lean:45:0: 'FeynmanCheckerboard.OptimalThreshold.sufficient_iff_isThreshold' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: P0Audit.lean:46:0: 'FeynmanCheckerboard.OptimalThreshold.wMin_eq_public' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: P0Audit.lean:47:0: 'FeynmanCheckerboard.OptimalThreshold.B_quad_eq_public' depends on axioms: [propext]
+info: P0Audit.lean:48:0: 'FeynmanCheckerboard.isThreshold_iff_wMin_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: P0Audit.lean:49:0: 'FeynmanCheckerboard.tail_numerical_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: P0Audit.lean:50:0: 'FeynmanCheckerboard.gaussian_tail_integral_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: P0Audit.lean:51:0: 'FeynmanCheckerboard.gaussian_tail_dominates_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: P0Audit.lean:52:0: 'FeynmanCheckerboard.tail_lt_main_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: P0Audit.lean:53:0: 'FeynmanCheckerboard.four_tail_lt_real_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9083/9124] Replayed P1AAudit
+info: P1AAudit.lean:5:0: 'FeynmanCheckerboard.tail_numerical_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: P1AAudit.lean:6:0: 'FeynmanCheckerboard.gaussian_tail_integral_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: P1AAudit.lean:7:0: 'FeynmanCheckerboard.gaussian_tail_dominates_integral_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: P1AAudit.lean:8:0: 'FeynmanCheckerboard.tail_lt_main_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: P1AAudit.lean:9:0: 'FeynmanCheckerboard.four_tail_lt_real_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: P1AAudit.lean:10:0: 'FeynmanCheckerboard.integral_sector' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9084/9124] Replayed LowerAudit
+info: LowerAudit.lean:6:0: FeynmanCheckerboard.quadratic_upper (d : ℕ) (hd : 1 ≤ d) : FeynmanCheckerboard.wMin d hd ≤ 32 * d ^ 2
+info: LowerAudit.lean:7:0: FeynmanCheckerboard.quadratic_lower (d : ℕ) (hd : 1 ≤ d) (hlarge : 4000 ≤ d) :
+  ↑d ^ 2 / 8 - 1 < ↑(FeynmanCheckerboard.wMin d hd)
+info: LowerAudit.lean:8:0: 'FeynmanCheckerboard.gaussian_phase_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LowerAudit.lean:9:0: 'FeynmanCheckerboard.candidate_is_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LowerAudit.lean:10:0: 'FeynmanCheckerboard.quadratic_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: LowerAudit.lean:11:0: 'FeynmanCheckerboard.quadratic_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9085/9124] Replayed QuadraticUpperAudit
+info: QuadraticUpperAudit.lean:3:0: FeynmanCheckerboard.quadratic_upper (d : ℕ) (hd : 1 ≤ d) : FeynmanCheckerboard.wMin d hd ≤ 32 * d ^ 2
+info: QuadraticUpperAudit.lean:4:0: 'FeynmanCheckerboard.quadratic_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9086/9124] Replayed legacy.Optimality_Standalone
+info: legacy/Optimality_Standalone.lean:1104:0: FeynmanCheckerboard.D_eq_coeff (w d : ℕ) (hw : 1 ≤ w) :
+  FeynmanCheckerboard.D w d = ((1 - Polynomial.X ^ 2) ^ (w - 1) * (1 - Polynomial.X) ^ d).coeff (w - 1)
+info: legacy/Optimality_Standalone.lean:1105:0: FeynmanCheckerboard.counterexample_d_zero (k : ℕ) : FeynmanCheckerboard.D (4 * k + 2) 0 = 0 ∧ 2 * (4 * k + 2) % 8 = 4
+info: legacy/Optimality_Standalone.lean:1106:0: FeynmanCheckerboard.parity_factorization (m d eps : ℕ) (heps : eps ≤ 1) :
+  ↑(FeynmanCheckerboard.D (2 * m + eps + 1) d) =
+    (-1) ^ (m + eps) * ↑((2 * m + eps).choose m) * FeynmanCheckerboard.S m d eps
+info: legacy/Optimality_Standalone.lean:1107:0: FeynmanCheckerboard.ratio_estimates (m r eps : ℕ) (heps : eps ≤ 1) (hm : 0 < m) (hr : r ≤ m) :
+  FeynmanCheckerboard.ratio m r eps = ∏ j ∈ Finset.range r, (↑m - ↑j) / (↑m + ↑j + ↑eps + 1) ∧
+    (0 ≤ 1 - FeynmanCheckerboard.ratio m r eps ∧ 1 - FeynmanCheckerboard.ratio m r eps ≤ 2 * ↑r ^ 2 / ↑m) ∧
+      0 ≤ FeynmanCheckerboard.ratio m r eps - 1 + ↑r * (↑r + ↑eps) / ↑m ∧
+        FeynmanCheckerboard.ratio m r eps - 1 + ↑r * (↑r + ↑eps) / ↑m ≤ 6 * ↑r ^ 4 / ↑m ^ 2
+info: legacy/Optimality_Standalone.lean:1108:0: FeynmanCheckerboard.moment_data (d : ℕ) :
+  8 * FeynmanCheckerboard.E d = ↑d * FeynmanCheckerboard.A d - ↑d ^ 2 * FeynmanCheckerboard.C d ∧
+    8 * FeynmanCheckerboard.O d = (↑d - 2) * FeynmanCheckerboard.C d + ↑d ^ 2 * FeynmanCheckerboard.A d ∧
+      FeynmanCheckerboard.A d = 16 ^ (d / 8) * FeynmanCheckerboard.baseA (d % 8) ∧
+        FeynmanCheckerboard.C d = 16 ^ (d / 8) * FeynmanCheckerboard.baseC (d % 8)
+info: legacy/Optimality_Standalone.lean:1109:0: FeynmanCheckerboard.sum_error_bounds (m d eps : ℕ) (heps : eps ≤ 1) (hm : 0 < m) (hdm : d ≤ m) :
+  |FeynmanCheckerboard.S m d eps - ↑(FeynmanCheckerboard.phase d eps)| ≤ 2 ^ (d + 1) * ↑d ^ 2 / ↑m ∧
+    |FeynmanCheckerboard.S m d eps - ↑(FeynmanCheckerboard.phase d eps) + ↑(FeynmanCheckerboard.moment d eps) / ↑m| ≤
+      ↑(FeynmanCheckerboard.H d) / ↑m ^ 2
+info: legacy/Optimality_Standalone.lean:1110:0: FeynmanCheckerboard.normalized_signs (m d eps : ℕ) (heps : eps ≤ 1) (hd : 1 ≤ d) (hm : FeynmanCheckerboard.H d < m) :
+  0 < ↑(FeynmanCheckerboard.leading d eps) * FeynmanCheckerboard.S m d eps
+info: legacy/Optimality_Standalone.lean:1111:0: FeynmanCheckerboard.phase_mod8 (m d eps : ℕ) (heps : eps ≤ 1) (hd : 1 ≤ d) :
+  0 < (-1) ^ (m + eps) * FeynmanCheckerboard.leading d eps ↔ (2 * (2 * m + eps + 1) + d) % 8 ∈ {1, 2, 3, 4}
+info: legacy/Optimality_Standalone.lean:1112:0: FeynmanCheckerboard.main_sign_and_nonzero (d w : ℕ) (hd : 1 ≤ d) (hw : FeynmanCheckerboard.B d < w) :
+  FeynmanCheckerboard.D w d ≠ 0 ∧ (FeynmanCheckerboard.D w d > 0 ↔ (2 * w + d) % 8 ∈ {1, 2, 3, 4})
+info: legacy/Optimality_Standalone.lean:1113:0: FeynmanCheckerboard.main_sign_pattern (d w : ℕ) (hd : 1 ≤ d) (hw : FeynmanCheckerboard.B d < w) :
+  FeynmanCheckerboard.D w d > 0 ↔ (2 * w + d) % 8 ∈ {1, 2, 3, 4}
+info: legacy/Optimality_Standalone.lean:1114:0: FeynmanCheckerboard.main_negative_pattern (d w : ℕ) (hd : 1 ≤ d) (hw : FeynmanCheckerboard.B d < w) :
+  FeynmanCheckerboard.D w d < 0 ↔ (2 * w + d) % 8 ∈ {0, 5, 6, 7}
+info: legacy/Optimality_Standalone.lean:1115:0: 'FeynmanCheckerboard.D_eq_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: legacy/Optimality_Standalone.lean:1116:0: 'FeynmanCheckerboard.parity_factorization' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: legacy/Optimality_Standalone.lean:1117:0: 'FeynmanCheckerboard.ratio_estimates' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: legacy/Optimality_Standalone.lean:1118:0: 'FeynmanCheckerboard.moment_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: legacy/Optimality_Standalone.lean:1119:0: 'FeynmanCheckerboard.sum_error_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: legacy/Optimality_Standalone.lean:1120:0: 'FeynmanCheckerboard.normalized_signs' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: legacy/Optimality_Standalone.lean:1121:0: 'FeynmanCheckerboard.phase_mod8' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: legacy/Optimality_Standalone.lean:1122:0: 'FeynmanCheckerboard.main_sign_and_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: legacy/Optimality_Standalone.lean:1123:0: 'FeynmanCheckerboard.main_sign_pattern' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: legacy/Optimality_Standalone.lean:1124:0: 'FeynmanCheckerboard.main_negative_pattern' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: legacy/Optimality_Standalone.lean:1125:0: 'FeynmanCheckerboard.counterexample_d_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: legacy/Optimality_Standalone.lean:1299:0: 'FeynmanCheckerboard.threshold_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: legacy/Optimality_Standalone.lean:1300:0: 'FeynmanCheckerboard.wMin_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: legacy/Optimality_Standalone.lean:1301:0: 'FeynmanCheckerboard.wMin_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: legacy/Optimality_Standalone.lean:1302:0: 'FeynmanCheckerboard.wMin_is_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: legacy/Optimality_Standalone.lean:1303:0: 'FeynmanCheckerboard.wMin_eq_of_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: legacy/Optimality_Standalone.lean:1304:0: 'FeynmanCheckerboard.positive_coeff_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: legacy/Optimality_Standalone.lean:1305:0: 'FeynmanCheckerboard.threshold_of_polynomial_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: legacy/Optimality_Standalone.lean:1306:0: 'FeynmanCheckerboard.quadratic_halving' depends on axioms: [propext, Quot.sound]
+info: legacy/Optimality_Standalone.lean:1307:0: 'FeynmanCheckerboard.quadratic_threshold_of_normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: legacy/Optimality_Standalone.lean:1308:0: 'FeynmanCheckerboard.quadratic_wMin_of_normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: legacy/Optimality_Standalone.lean:1309:0: 'FeynmanCheckerboard.octant_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: legacy/Optimality_Standalone.lean:1310:0: 'FeynmanCheckerboard.quadratic_lower_of_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: legacy/Optimality_Standalone.lean:1311:0: 'FeynmanCheckerboard.sharp_position_of_tail_and_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9113/9124] Replayed Audit
+info: Audit.lean:5:0: FeynmanCheckerboard.D_eq_coeff (w d : ℕ) (hw : 1 ≤ w) :
+  FeynmanCheckerboard.D w d = ((1 - Polynomial.X ^ 2) ^ (w - 1) * (1 - Polynomial.X) ^ d).coeff (w - 1)
+info: Audit.lean:6:0: FeynmanCheckerboard.counterexample_d_zero (k : ℕ) : FeynmanCheckerboard.D (4 * k + 2) 0 = 0 ∧ 2 * (4 * k + 2) % 8 = 4
+info: Audit.lean:7:0: FeynmanCheckerboard.parity_factorization (m d eps : ℕ) (heps : eps ≤ 1) :
+  ↑(FeynmanCheckerboard.D (2 * m + eps + 1) d) =
+    (-1) ^ (m + eps) * ↑((2 * m + eps).choose m) * FeynmanCheckerboard.S m d eps
+info: Audit.lean:8:0: FeynmanCheckerboard.ratio_estimates (m r eps : ℕ) (heps : eps ≤ 1) (hm : 0 < m) (hr : r ≤ m) :
+  FeynmanCheckerboard.ratio m r eps = ∏ j ∈ Finset.range r, (↑m - ↑j) / (↑m + ↑j + ↑eps + 1) ∧
+    (0 ≤ 1 - FeynmanCheckerboard.ratio m r eps ∧ 1 - FeynmanCheckerboard.ratio m r eps ≤ 2 * ↑r ^ 2 / ↑m) ∧
+      0 ≤ FeynmanCheckerboard.ratio m r eps - 1 + ↑r * (↑r + ↑eps) / ↑m ∧
+        FeynmanCheckerboard.ratio m r eps - 1 + ↑r * (↑r + ↑eps) / ↑m ≤ 6 * ↑r ^ 4 / ↑m ^ 2
+info: Audit.lean:9:0: FeynmanCheckerboard.moment_data (d : ℕ) :
+  8 * FeynmanCheckerboard.E d = ↑d * FeynmanCheckerboard.A d - ↑d ^ 2 * FeynmanCheckerboard.C d ∧
+    8 * FeynmanCheckerboard.O d = (↑d - 2) * FeynmanCheckerboard.C d + ↑d ^ 2 * FeynmanCheckerboard.A d ∧
+      FeynmanCheckerboard.A d = 16 ^ (d / 8) * FeynmanCheckerboard.baseA (d % 8) ∧
+        FeynmanCheckerboard.C d = 16 ^ (d / 8) * FeynmanCheckerboard.baseC (d % 8)
+info: Audit.lean:10:0: FeynmanCheckerboard.sum_error_bounds (m d eps : ℕ) (heps : eps ≤ 1) (hm : 0 < m) (hdm : d ≤ m) :
+  |FeynmanCheckerboard.S m d eps - ↑(FeynmanCheckerboard.phase d eps)| ≤ 2 ^ (d + 1) * ↑d ^ 2 / ↑m ∧
+    |FeynmanCheckerboard.S m d eps - ↑(FeynmanCheckerboard.phase d eps) + ↑(FeynmanCheckerboard.moment d eps) / ↑m| ≤
+      ↑(FeynmanCheckerboard.H d) / ↑m ^ 2
+info: Audit.lean:11:0: FeynmanCheckerboard.normalized_signs (m d eps : ℕ) (heps : eps ≤ 1) (hd : 1 ≤ d) (hm : FeynmanCheckerboard.H d < m) :
+  0 < ↑(FeynmanCheckerboard.leading d eps) * FeynmanCheckerboard.S m d eps
+info: Audit.lean:12:0: FeynmanCheckerboard.phase_mod8 (m d eps : ℕ) (heps : eps ≤ 1) (hd : 1 ≤ d) :
+  0 < (-1) ^ (m + eps) * FeynmanCheckerboard.leading d eps ↔ (2 * (2 * m + eps + 1) + d) % 8 ∈ {1, 2, 3, 4}
+info: Audit.lean:13:0: FeynmanCheckerboard.main_sign_and_nonzero (d w : ℕ) (hd : 1 ≤ d) (hw : FeynmanCheckerboard.B d < w) :
+  FeynmanCheckerboard.D w d ≠ 0 ∧ (FeynmanCheckerboard.D w d > 0 ↔ (2 * w + d) % 8 ∈ {1, 2, 3, 4})
+info: Audit.lean:14:0: FeynmanCheckerboard.main_sign_pattern (d w : ℕ) (hd : 1 ≤ d) (hw : FeynmanCheckerboard.B d < w) :
+  FeynmanCheckerboard.D w d > 0 ↔ (2 * w + d) % 8 ∈ {1, 2, 3, 4}
+info: Audit.lean:15:0: FeynmanCheckerboard.main_negative_pattern (d w : ℕ) (hd : 1 ≤ d) (hw : FeynmanCheckerboard.B d < w) :
+  FeynmanCheckerboard.D w d < 0 ↔ (2 * w + d) % 8 ∈ {0, 5, 6, 7}
+info: Audit.lean:17:0: 'FeynmanCheckerboard.D_eq_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:18:0: 'FeynmanCheckerboard.parity_factorization' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:19:0: 'FeynmanCheckerboard.ratio_estimates' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:20:0: 'FeynmanCheckerboard.moment_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:21:0: 'FeynmanCheckerboard.sum_error_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:22:0: 'FeynmanCheckerboard.normalized_signs' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:23:0: 'FeynmanCheckerboard.phase_mod8' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:24:0: 'FeynmanCheckerboard.main_sign_and_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:25:0: 'FeynmanCheckerboard.main_sign_pattern' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:26:0: 'FeynmanCheckerboard.main_negative_pattern' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:27:0: 'FeynmanCheckerboard.counterexample_d_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9114/9124] Replayed OptimalityAudit
+info: OptimalityAudit.lean:31:0: FeynmanCheckerboard.D (w d : ℕ) : ℤ
+info: OptimalityAudit.lean:32:0: FeynmanCheckerboard.B (d : ℕ) : ℕ
+info: OptimalityAudit.lean:33:0: FeynmanCheckerboard.H (d : ℕ) : ℕ
+info: OptimalityAudit.lean:34:0: FeynmanCheckerboard.wMin (d : ℕ) (hd : 1 ≤ d) : ℕ
+info: OptimalityAudit.lean:35:0: FeynmanCheckerboard.quadratic_upper (d : ℕ) (hd : 1 ≤ d) : FeynmanCheckerboard.wMin d hd ≤ 32 * d ^ 2
+info: OptimalityAudit.lean:36:0: FeynmanCheckerboard.quadratic_lower (d : ℕ) (hd : 1 ≤ d) (hlarge : 4000 ≤ d) :
+  ↑d ^ 2 / 8 - 1 < ↑(FeynmanCheckerboard.wMin d hd)
+info: OptimalityAudit.lean:37:0: FeynmanCheckerboard.sharp_position (d : ℕ) (hd : 1 ≤ d) (hlarge : 4000 ≤ d) :
+  |↑(FeynmanCheckerboard.wMin d hd) - FeynmanCheckerboard.sharpCenter d| < 100001
+info: OptimalityAudit.lean:38:0: FeynmanCheckerboard.odd_limit :
+  Tendsto (fun k => ↑(FeynmanCheckerboard.wMin (2 * k + 1) ⋯) / (2 * ↑k + 1) ^ 2) atTop (𝓝 (1 / Real.pi))
+info: OptimalityAudit.lean:39:0: FeynmanCheckerboard.even_limit :
+  Tendsto (fun k => ↑(FeynmanCheckerboard.wMin (2 * k + 2) ⋯) / (2 * ↑k + 2) ^ 2) atTop (𝓝 (1 / (2 * Real.pi)))
+info: OptimalityAudit.lean:40:0: FeynmanCheckerboard.sufficient_threshold_not_littleO (T : ℕ → ℕ)
+  (hT : ∀ᶠ (d : ℕ) in atTop, FeynmanCheckerboard.IsThreshold d (T d)) : ¬(fun d => ↑(T d)) =o[atTop] fun d => ↑d ^ 2
+info: OptimalityAudit.lean:42:0: 'FeynmanCheckerboard.main_sign_and_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OptimalityAudit.lean:43:0: 'FeynmanCheckerboard.main_sign_pattern' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OptimalityAudit.lean:44:0: 'FeynmanCheckerboard.main_negative_pattern' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OptimalityAudit.lean:45:0: 'FeynmanCheckerboard.counterexample_d_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OptimalityAudit.lean:46:0: 'FeynmanCheckerboard.quadratic_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OptimalityAudit.lean:47:0: 'FeynmanCheckerboard.quadratic_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OptimalityAudit.lean:48:0: 'FeynmanCheckerboard.sharp_position' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OptimalityAudit.lean:49:0: 'FeynmanCheckerboard.odd_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OptimalityAudit.lean:50:0: 'FeynmanCheckerboard.even_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OptimalityAudit.lean:51:0: 'FeynmanCheckerboard.sufficient_threshold_not_littleO' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OptimalityAudit.lean:52:0: 'FeynmanCheckerboard.D_eq_fourier_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OptimalityAudit.lean:53:0: 'FeynmanCheckerboard.D_eq_phaseIntegral' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OptimalityAudit.lean:54:0: 'FeynmanCheckerboard.integral_sector' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OptimalityAudit.lean:55:0: 'FeynmanCheckerboard.gaussian_phase_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OptimalityAudit.lean:56:0: 'FeynmanCheckerboard.candidate_is_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: OptimalityAudit.lean:57:0: 'FeynmanCheckerboard.OptimalThreshold.wMin_eq_public' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [9120/9124] Built FeynmanCheckerboard.OptimalUpper (29s)
+✔ [9121/9124] Built FeynmanCheckerboard.RationalEnclosure (37s)
+✔ [9122/9124] Built Sharp (21s)
+ℹ [9123/9124] Built SharpAudit (7.5s)
+info: SharpAudit.lean:10:0: second_order_phase_error : ∀ (n d : ℕ),
+  16 ≤ d →
+    d ^ 2 ≤ 16 * n →
+      ‖normalizedPhaseIntegral n d -
+            unitPhase (gaussianDelta n d) *
+              (1 +
+                (↑(correctionA (gaussianDelta n d)) + Complex.I * ↑(correctionB (gaussianDelta n d))) /
+                  ↑(gaussianN n d))‖ ≤
+        1300000 / gaussianN n d ^ 2
+info: SharpAudit.lean:16:0: two_candidates : ∀ (d : ℕ) (hd : 1 ≤ d), 32768 ≤ d → wMin d hd = leftCandidate d ∨ wMin d hd = leftCandidate d + 2
+info: SharpAudit.lean:19:0: exact_threshold_single_query : ∀ (d : ℕ) (hd : 1 ≤ d),
+  32768 ≤ d → wMin d hd = if exactGood d (leftCandidate d + 2) = true then leftCandidate d else leftCandidate d + 2
+info: SharpAudit.lean:23:0: thresholdQuery20_correct : ∀ (d : ℕ) (hd : 1 ≤ d), 32768 ≤ d → d ≤ 1000000000 → wMin d hd = thresholdQuery20 d
+info: SharpAudit.lean:26:0: optimal_upper : ∀ (d : ℕ) (hd : 1 ≤ d), wMin d hd ≤ ⌊(if d % 2 = 0 then 1 / (2 * Real.pi) else 1 / Real.pi) * ↑d ^ 2⌋₊
+info: SharpAudit.lean:30:0: 'FeynmanCheckerboard.main_sign_and_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SharpAudit.lean:31:0: 'FeynmanCheckerboard.main_sign_pattern' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SharpAudit.lean:32:0: 'FeynmanCheckerboard.main_negative_pattern' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SharpAudit.lean:33:0: 'FeynmanCheckerboard.counterexample_d_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SharpAudit.lean:34:0: 'FeynmanCheckerboard.quadratic_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SharpAudit.lean:35:0: 'FeynmanCheckerboard.quadratic_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SharpAudit.lean:36:0: 'FeynmanCheckerboard.sharp_position' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SharpAudit.lean:37:0: 'FeynmanCheckerboard.odd_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SharpAudit.lean:38:0: 'FeynmanCheckerboard.even_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SharpAudit.lean:40:0: 'FeynmanCheckerboard.log_cos_second_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SharpAudit.lean:41:0: 'FeynmanCheckerboard.log_odd_second_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SharpAudit.lean:42:0: 'FeynmanCheckerboard.log_one_add_sin_second_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SharpAudit.lean:43:0: 'FeynmanCheckerboard.complex_gaussian_moment_recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SharpAudit.lean:44:0: 'FeynmanCheckerboard.complex_gaussian_moment_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SharpAudit.lean:45:0: 'FeynmanCheckerboard.complex_gaussian_moment_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SharpAudit.lean:46:0: 'FeynmanCheckerboard.gaussian_moment_correction' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SharpAudit.lean:47:0: 'FeynmanCheckerboard.corrected_gaussian_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SharpAudit.lean:48:0: 'FeynmanCheckerboard.abs_exp_second_order_le_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SharpAudit.lean:49:0: 'FeynmanCheckerboard.global_second_order_majorant' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SharpAudit.lean:50:0: 'FeynmanCheckerboard.second_order_phase_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SharpAudit.lean:51:0: 'FeynmanCheckerboard.second_order_effective_phase_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SharpAudit.lean:52:0: 'FeynmanCheckerboard.second_order_effective_phase_error_tight' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: SharpAudit.lean:54:0: 'FeynmanCheckerboard.second_critical_geometry_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SharpAudit.lean:55:0: 'FeynmanCheckerboard.refined_tail_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SharpAudit.lean:56:0: 'FeynmanCheckerboard.refined_noncontrolling_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SharpAudit.lean:57:0: 'FeynmanCheckerboard.refined_left_bad' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SharpAudit.lean:58:0: 'FeynmanCheckerboard.leftCandidate_is_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SharpAudit.lean:59:0: 'FeynmanCheckerboard.two_candidates' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SharpAudit.lean:60:0: 'FeynmanCheckerboard.exact_threshold_single_query' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SharpAudit.lean:61:0: 'FeynmanCheckerboard.refined_threshold_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SharpAudit.lean:62:0: 'FeynmanCheckerboard.exactGood_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SharpAudit.lean:63:0: 'FeynmanCheckerboard.two_candidates_from_pi_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SharpAudit.lean:64:0: 'FeynmanCheckerboard.exact_threshold_from_pi_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SharpAudit.lean:65:0: 'FeynmanCheckerboard.piBoundsCertificate20' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SharpAudit.lean:66:0: 'FeynmanCheckerboard.thresholdQuery20_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SharpAudit.lean:68:0: 'FeynmanCheckerboard.S_minimal_clear' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SharpAudit.lean:69:0: 'FeynmanCheckerboard.minimalNumeratorFast_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SharpAudit.lean:70:0: 'FeynmanCheckerboard.tailCertificate_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SharpAudit.lean:71:0: 'FeynmanCheckerboard.isThreshold_of_tailCertificateChecks' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SharpAudit.lean:72:0: 'FeynmanCheckerboard.optimal_upper_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SharpAudit.lean:73:0: 'FeynmanCheckerboard.optimal_upper_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SharpAudit.lean:74:0: 'FeynmanCheckerboard.optimal_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SharpAudit.lean:75:0: 'FeynmanCheckerboard.optimal_upper_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SharpAudit.lean:76:0: 'FeynmanCheckerboard.optimal_upper_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SharpAudit.lean:77:0: 'FeynmanCheckerboard.odd_leading_constant_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SharpAudit.lean:78:0: 'FeynmanCheckerboard.even_leading_constant_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (9124 jobs).

@@ -1,0 +1,11 @@
+module
+
+import FeynmanCheckerboard.QuadraticUpper
+import FeynmanCheckerboard.QuadraticLower
+
+#check FeynmanCheckerboard.quadratic_upper
+#check FeynmanCheckerboard.quadratic_lower
+#print axioms FeynmanCheckerboard.gaussian_phase_error
+#print axioms FeynmanCheckerboard.candidate_is_failure
+#print axioms FeynmanCheckerboard.quadratic_upper
+#print axioms FeynmanCheckerboard.quadratic_lower

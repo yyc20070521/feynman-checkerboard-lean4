@@ -1,0 +1,4 @@
+module
+import FeynmanCheckerboard.QuadraticUpper
+#check FeynmanCheckerboard.quadratic_upper
+#print axioms FeynmanCheckerboard.quadratic_upper

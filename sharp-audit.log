@@ -1,0 +1,62 @@
+second_order_phase_error : ∀ (n d : ℕ),
+  16 ≤ d →
+    d ^ 2 ≤ 16 * n →
+      ‖normalizedPhaseIntegral n d -
+            unitPhase (gaussianDelta n d) *
+              (1 +
+                (↑(correctionA (gaussianDelta n d)) + Complex.I * ↑(correctionB (gaussianDelta n d))) /
+                  ↑(gaussianN n d))‖ ≤
+        1300000 / gaussianN n d ^ 2
+two_candidates : ∀ (d : ℕ) (hd : 1 ≤ d), 32768 ≤ d → wMin d hd = leftCandidate d ∨ wMin d hd = leftCandidate d + 2
+exact_threshold_single_query : ∀ (d : ℕ) (hd : 1 ≤ d),
+  32768 ≤ d → wMin d hd = if exactGood d (leftCandidate d + 2) = true then leftCandidate d else leftCandidate d + 2
+thresholdQuery20_correct : ∀ (d : ℕ) (hd : 1 ≤ d), 32768 ≤ d → d ≤ 1000000000 → wMin d hd = thresholdQuery20 d
+optimal_upper : ∀ (d : ℕ) (hd : 1 ≤ d), wMin d hd ≤ ⌊(if d % 2 = 0 then 1 / (2 * Real.pi) else 1 / Real.pi) * ↑d ^ 2⌋₊
+'FeynmanCheckerboard.main_sign_and_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FeynmanCheckerboard.main_sign_pattern' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FeynmanCheckerboard.main_negative_pattern' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FeynmanCheckerboard.counterexample_d_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FeynmanCheckerboard.quadratic_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FeynmanCheckerboard.quadratic_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FeynmanCheckerboard.sharp_position' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FeynmanCheckerboard.odd_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FeynmanCheckerboard.even_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FeynmanCheckerboard.log_cos_second_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FeynmanCheckerboard.log_odd_second_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FeynmanCheckerboard.log_one_add_sin_second_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FeynmanCheckerboard.complex_gaussian_moment_recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FeynmanCheckerboard.complex_gaussian_moment_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FeynmanCheckerboard.complex_gaussian_moment_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FeynmanCheckerboard.gaussian_moment_correction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FeynmanCheckerboard.corrected_gaussian_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FeynmanCheckerboard.abs_exp_second_order_le_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FeynmanCheckerboard.global_second_order_majorant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FeynmanCheckerboard.second_order_phase_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FeynmanCheckerboard.second_order_effective_phase_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FeynmanCheckerboard.second_order_effective_phase_error_tight' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FeynmanCheckerboard.second_critical_geometry_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FeynmanCheckerboard.refined_tail_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FeynmanCheckerboard.refined_noncontrolling_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FeynmanCheckerboard.refined_left_bad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FeynmanCheckerboard.leftCandidate_is_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FeynmanCheckerboard.two_candidates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FeynmanCheckerboard.exact_threshold_single_query' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FeynmanCheckerboard.refined_threshold_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FeynmanCheckerboard.exactGood_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FeynmanCheckerboard.two_candidates_from_pi_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FeynmanCheckerboard.exact_threshold_from_pi_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FeynmanCheckerboard.piBoundsCertificate20' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FeynmanCheckerboard.thresholdQuery20_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FeynmanCheckerboard.S_minimal_clear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FeynmanCheckerboard.minimalNumeratorFast_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FeynmanCheckerboard.tailCertificate_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FeynmanCheckerboard.isThreshold_of_tailCertificateChecks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FeynmanCheckerboard.optimal_upper_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FeynmanCheckerboard.optimal_upper_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FeynmanCheckerboard.optimal_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FeynmanCheckerboard.optimal_upper_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FeynmanCheckerboard.optimal_upper_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FeynmanCheckerboard.odd_leading_constant_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FeynmanCheckerboard.even_leading_constant_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]

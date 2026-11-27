@@ -1,0 +1,588 @@
+{
+  "started_utc": "2026-11-26T06:24:07.199293+00:00",
+  "commands": [
+    {
+      "command": [
+        "lake",
+        "build"
+      ],
+      "started_utc": "2026-11-26T06:24:07.199459+00:00",
+      "elapsed_seconds": 75.61866887600036,
+      "exit_code": 0,
+      "log": "build.log",
+      "sha256": "885a95afccf2ec269f0e12ceb64fc139458343f316e25d8a2cca531172c64f31",
+      "diagnostics": []
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-DwarningAsError=true",
+        "Audit.lean"
+      ],
+      "started_utc": "2026-11-26T06:25:22.819987+00:00",
+      "elapsed_seconds": 8.492147489000217,
+      "exit_code": 0,
+      "log": "audit.log",
+      "sha256": "316bbfc008442a94098b6788c4a16d0d8ca572be2c98c10152e76fcf1a127be4",
+      "diagnostics": []
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-DwarningAsError=true",
+        "OptimalityAudit.lean"
+      ],
+      "started_utc": "2026-11-26T06:25:31.312762+00:00",
+      "elapsed_seconds": 4.610747977000301,
+      "exit_code": 0,
+      "log": "optimality-audit.log",
+      "sha256": "7159244c5de816b922716fd08fda1852013623499f14703ae4a42fb1b8735023",
+      "diagnostics": []
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-DwarningAsError=true",
+        "SharpAudit.lean"
+      ],
+      "started_utc": "2026-11-26T06:25:35.924046+00:00",
+      "elapsed_seconds": 5.075382799000181,
+      "exit_code": 0,
+      "log": "sharp-audit.log",
+      "sha256": "2a91645fac3c79eb8dc5dbc2e20dd08121af472e18717138fa860b9ab83aaa4b",
+      "diagnostics": []
+    }
+  ],
+  "status": "PASS",
+  "axioms": {
+    "FeynmanCheckerboard.D_eq_coeff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FeynmanCheckerboard.parity_factorization": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FeynmanCheckerboard.ratio_estimates": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FeynmanCheckerboard.moment_data": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FeynmanCheckerboard.sum_error_bounds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FeynmanCheckerboard.normalized_signs": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FeynmanCheckerboard.phase_mod8": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FeynmanCheckerboard.main_sign_and_nonzero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FeynmanCheckerboard.main_sign_pattern": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FeynmanCheckerboard.main_negative_pattern": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FeynmanCheckerboard.counterexample_d_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FeynmanCheckerboard.quadratic_upper": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FeynmanCheckerboard.quadratic_lower": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FeynmanCheckerboard.sharp_position": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FeynmanCheckerboard.odd_limit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FeynmanCheckerboard.even_limit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FeynmanCheckerboard.sufficient_threshold_not_littleO": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FeynmanCheckerboard.D_eq_fourier_integral": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FeynmanCheckerboard.D_eq_phaseIntegral": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FeynmanCheckerboard.integral_sector": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FeynmanCheckerboard.gaussian_phase_error": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FeynmanCheckerboard.candidate_is_failure": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FeynmanCheckerboard.OptimalThreshold.wMin_eq_public": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FeynmanCheckerboard.log_cos_second_order": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FeynmanCheckerboard.log_odd_second_order": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FeynmanCheckerboard.log_one_add_sin_second_order": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FeynmanCheckerboard.complex_gaussian_moment_recurrence": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FeynmanCheckerboard.complex_gaussian_moment_three": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FeynmanCheckerboard.complex_gaussian_moment_four": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FeynmanCheckerboard.gaussian_moment_correction": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FeynmanCheckerboard.corrected_gaussian_integral": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FeynmanCheckerboard.abs_exp_second_order_le_max": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FeynmanCheckerboard.global_second_order_majorant": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FeynmanCheckerboard.second_order_phase_error": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FeynmanCheckerboard.second_order_effective_phase_error": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FeynmanCheckerboard.second_order_effective_phase_error_tight": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FeynmanCheckerboard.second_critical_geometry_explicit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FeynmanCheckerboard.refined_tail_good": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FeynmanCheckerboard.refined_noncontrolling_good": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FeynmanCheckerboard.refined_left_bad": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FeynmanCheckerboard.leftCandidate_is_failure": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FeynmanCheckerboard.two_candidates": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FeynmanCheckerboard.exact_threshold_single_query": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FeynmanCheckerboard.refined_threshold_bounds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FeynmanCheckerboard.exactGood_correct": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FeynmanCheckerboard.two_candidates_from_pi_bounds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FeynmanCheckerboard.exact_threshold_from_pi_bounds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FeynmanCheckerboard.piBoundsCertificate20": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FeynmanCheckerboard.thresholdQuery20_correct": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FeynmanCheckerboard.S_minimal_clear": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FeynmanCheckerboard.minimalNumeratorFast_correct": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FeynmanCheckerboard.tailCertificate_sound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FeynmanCheckerboard.isThreshold_of_tailCertificateChecks": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FeynmanCheckerboard.optimal_upper_small": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FeynmanCheckerboard.optimal_upper_large": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FeynmanCheckerboard.optimal_upper": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FeynmanCheckerboard.optimal_upper_odd": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FeynmanCheckerboard.optimal_upper_even": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FeynmanCheckerboard.odd_leading_constant_optimal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FeynmanCheckerboard.even_leading_constant_optimal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "unexpected_axioms": {},
+  "missing_required_audits": [],
+  "source_audit": {
+    "lean_file_count": 74,
+    "forbidden_tokens": [],
+    "default_build_uncovered_modules": [],
+    "original_lean_files": {
+      "Audit.lean": {
+        "expected": "f73e38a9a54d5575394374b7a350c663822f7fb6af7c2b93b55078c5f3679304",
+        "actual": "f73e38a9a54d5575394374b7a350c663822f7fb6af7c2b93b55078c5f3679304",
+        "unchanged": true
+      },
+      "FeynmanCheckerboard/AsymptoticLimits.lean": {
+        "expected": "9f82d89f5dd79413819af4ebd63592313073ca219bb74f9aa0dd6e83c108c5f7",
+        "actual": "9f82d89f5dd79413819af4ebd63592313073ca219bb74f9aa0dd6e83c108c5f7",
+        "unchanged": true
+      },
+      "FeynmanCheckerboard/AsymptoticTools.lean": {
+        "expected": "f82956e05502b7d196785817d9f5278e864625d4d6ddca79788221292e797997",
+        "actual": "f82956e05502b7d196785817d9f5278e864625d4d6ddca79788221292e797997",
+        "unchanged": true
+      },
+      "FeynmanCheckerboard/Basic.lean": {
+        "expected": "ac610825e10238e5085510a05f2562d765006e7a8ff2b61ce756dacacf0ea1a3",
+        "actual": "ac610825e10238e5085510a05f2562d765006e7a8ff2b61ce756dacacf0ea1a3",
+        "unchanged": true
+      },
+      "FeynmanCheckerboard/ElementaryBounds.lean": {
+        "expected": "2ab0e8d13a06a786d6b825413f62374ddb7bd6a54bda3b75a7f39c417101bf3a",
+        "actual": "2ab0e8d13a06a786d6b825413f62374ddb7bd6a54bda3b75a7f39c417101bf3a",
+        "unchanged": true
+      },
+      "FeynmanCheckerboard/FourierCoeff.lean": {
+        "expected": "abdd74d0a2099d6d9a271ba00a7577b8c15f12250b6b3060fbb3e50de6d73289",
+        "actual": "abdd74d0a2099d6d9a271ba00a7577b8c15f12250b6b3060fbb3e50de6d73289",
+        "unchanged": true
+      },
+      "FeynmanCheckerboard/GaussianErrorIntegral.lean": {
+        "expected": "e7ca94384d76da042254c5dd227f83cfedfde465b46cf66a9f38b7ec8442d707",
+        "actual": "e7ca94384d76da042254c5dd227f83cfedfde465b46cf66a9f38b7ec8442d707",
+        "unchanged": true
+      },
+      "FeynmanCheckerboard/GaussianFourier.lean": {
+        "expected": "72909ab6babd9524015087b7b4b4451b3d14ef809ac246ebccac4f10a57a3c12",
+        "actual": "72909ab6babd9524015087b7b4b4451b3d14ef809ac246ebccac4f10a57a3c12",
+        "unchanged": true
+      },
+      "FeynmanCheckerboard/GaussianPhase.lean": {
+        "expected": "560b8d7b52537f9f15900f63cacb41ab65a3e2b5dbdb65bb9f09ef962004276a",
+        "actual": "560b8d7b52537f9f15900f63cacb41ab65a3e2b5dbdb65bb9f09ef962004276a",
+        "unchanged": true
+      },
+      "FeynmanCheckerboard/GaussianSign.lean": {
+        "expected": "81fd85c20c379a250533e29b6b58b677373959cfbfaa0a7ee348a4d782e9ebdd",
+        "actual": "81fd85c20c379a250533e29b6b58b677373959cfbfaa0a7ee348a4d782e9ebdd",
+        "unchanged": true
+      },
+      "FeynmanCheckerboard/IntegralMainLower.lean": {
+        "expected": "720db5c690b83c4964684e7218e07fd270574b7932ebb95bcb41bf6b5b2eb1e4",
+        "actual": "720db5c690b83c4964684e7218e07fd270574b7932ebb95bcb41bf6b5b2eb1e4",
+        "unchanged": true
+      },
+      "FeynmanCheckerboard/IntegralSector.lean": {
+        "expected": "61889e0ad6c8b2749016265e78138120a50961808b493e82b7c7ae1abbf2e9d9",
+        "actual": "61889e0ad6c8b2749016265e78138120a50961808b493e82b7c7ae1abbf2e9d9",
+        "unchanged": true
+      },
+      "FeynmanCheckerboard/IntegralTail.lean": {
+        "expected": "7492a903c37a0a6586942a70f4678c9d021651bd1b8d0b0f39daee2d80a9305d",
+        "actual": "7492a903c37a0a6586942a70f4678c9d021651bd1b8d0b0f39daee2d80a9305d",
+        "unchanged": true
+      },
+      "FeynmanCheckerboard/LogBounds.lean": {
+        "expected": "660872e3bcce29b9caab7bed849696125fe4b7843bd3eab6473f6318aec03a9a",
+        "actual": "660872e3bcce29b9caab7bed849696125fe4b7843bd3eab6473f6318aec03a9a",
+        "unchanged": true
+      },
+      "FeynmanCheckerboard/LowerWitness.lean": {
+        "expected": "47cafbefd074f59f2600d391299f6fe03755473b6ddb6f93c23bf213337f08ac",
+        "actual": "47cafbefd074f59f2600d391299f6fe03755473b6ddb6f93c23bf213337f08ac",
+        "unchanged": true
+      },
+      "FeynmanCheckerboard/Main.lean": {
+        "expected": "bb640b9f5c6557eb02e713a95404a22ba5230d28bd28bfae6adcad8a8cb388b4",
+        "actual": "bb640b9f5c6557eb02e713a95404a22ba5230d28bd28bfae6adcad8a8cb388b4",
+        "unchanged": true
+      },
+      "FeynmanCheckerboard/Moments.lean": {
+        "expected": "dabccd7b699dae8e605c7cf5a035aeaa9a3027deff64781aece181a90e396abe",
+        "actual": "dabccd7b699dae8e605c7cf5a035aeaa9a3027deff64781aece181a90e396abe",
+        "unchanged": true
+      },
+      "FeynmanCheckerboard/OptimalThreshold/Bridge.lean": {
+        "expected": "121527b5883c8acee1bb0b90f7b380decad58a98d431d15afd892539e73cf478",
+        "actual": "121527b5883c8acee1bb0b90f7b380decad58a98d431d15afd892539e73cf478",
+        "unchanged": true
+      },
+      "FeynmanCheckerboard/OptimalThreshold/Certificates.lean": {
+        "expected": "c986484a8c1483e312a25e3ef89bddb511f104430ed512f21a7427f18a39d075",
+        "actual": "c986484a8c1483e312a25e3ef89bddb511f104430ed512f21a7427f18a39d075",
+        "unchanged": true
+      },
+      "FeynmanCheckerboard/OptimalThreshold/Threshold.lean": {
+        "expected": "4d3d1e06972ef839a4c39e2f0a768cdb1932854ccb18ecba92ca68559e7690c3",
+        "actual": "4d3d1e06972ef839a4c39e2f0a768cdb1932854ccb18ecba92ca68559e7690c3",
+        "unchanged": true
+      },
+      "FeynmanCheckerboard/Optimality.lean": {
+        "expected": "a4be7e089653720566f3af542823d4930e09e78bbd735ab548bab6c576704df2",
+        "actual": "a4be7e089653720566f3af542823d4930e09e78bbd735ab548bab6c576704df2",
+        "unchanged": true
+      },
+      "FeynmanCheckerboard/Parity.lean": {
+        "expected": "af0e0e05e6baec8ffbedcce520a07dba52b58c2ba57c0f0fa3c5f8bbce074a66",
+        "actual": "af0e0e05e6baec8ffbedcce520a07dba52b58c2ba57c0f0fa3c5f8bbce074a66",
+        "unchanged": true
+      },
+      "FeynmanCheckerboard/Phase.lean": {
+        "expected": "c17c886921aebe6b3c5b7ed325ec4966ec88e62bbf47dd9e36f98191153116f8",
+        "actual": "c17c886921aebe6b3c5b7ed325ec4966ec88e62bbf47dd9e36f98191153116f8",
+        "unchanged": true
+      },
+      "FeynmanCheckerboard/PhaseComparison.lean": {
+        "expected": "8bfc9e73919a7a7d4aa9af7b8454d328507d8e95852016d28c11062b669a111d",
+        "actual": "8bfc9e73919a7a7d4aa9af7b8454d328507d8e95852016d28c11062b669a111d",
+        "unchanged": true
+      },
+      "FeynmanCheckerboard/QuadraticLower.lean": {
+        "expected": "55fb056c0ea27ebddba438f7a81651c0cd44366d591c6c58c57c60f0a428ceaa",
+        "actual": "55fb056c0ea27ebddba438f7a81651c0cd44366d591c6c58c57c60f0a428ceaa",
+        "unchanged": true
+      },
+      "FeynmanCheckerboard/QuadraticUpper.lean": {
+        "expected": "c65b1f79da2e0c5efda4c016a1e12ee0c516adbb7186378f353ff4b036d3809b",
+        "actual": "c65b1f79da2e0c5efda4c016a1e12ee0c516adbb7186378f353ff4b036d3809b",
+        "unchanged": true
+      },
+      "FeynmanCheckerboard/Ratio.lean": {
+        "expected": "7d5091634962289f51ca8506f0cb17d7074244a5e02b253304a27e4ddbbb989e",
+        "actual": "7d5091634962289f51ca8506f0cb17d7074244a5e02b253304a27e4ddbbb989e",
+        "unchanged": true
+      },
+      "FeynmanCheckerboard/RealIntegral.lean": {
+        "expected": "b78be4f9b441268c9d117fa9a4dd10daf857574605677cc2badebfdae317b48c",
+        "actual": "b78be4f9b441268c9d117fa9a4dd10daf857574605677cc2badebfdae317b48c",
+        "unchanged": true
+      },
+      "FeynmanCheckerboard/Sector.lean": {
+        "expected": "ac6467db0a73d32d3acf61f5c8459b0cb0b348604358c0543b159e8efb02b056",
+        "actual": "ac6467db0a73d32d3acf61f5c8459b0cb0b348604358c0543b159e8efb02b056",
+        "unchanged": true
+      },
+      "FeynmanCheckerboard/SharpConstants.lean": {
+        "expected": "1e60cd89f05419ba9a1cf7ee5a33006542ce431f419dd83895aa38ddce8bc1e0",
+        "actual": "1e60cd89f05419ba9a1cf7ee5a33006542ce431f419dd83895aa38ddce8bc1e0",
+        "unchanged": true
+      },
+      "FeynmanCheckerboard/SharpGeometry.lean": {
+        "expected": "ed724ca70e4398f7db067d7cd03be0d866f460280735e9a14fe4a67c8404fd79",
+        "actual": "ed724ca70e4398f7db067d7cd03be0d866f460280735e9a14fe4a67c8404fd79",
+        "unchanged": true
+      },
+      "FeynmanCheckerboard/SharpPosition.lean": {
+        "expected": "8751b433a121839ff3f5383d0bec42a72a4ec6e6ea6cf917e2728c6b3b8d76c5",
+        "actual": "8751b433a121839ff3f5383d0bec42a72a4ec6e6ea6cf917e2728c6b3b8d76c5",
+        "unchanged": true
+      },
+      "FeynmanCheckerboard/Signs.lean": {
+        "expected": "2d608ebce52dc6407a6ba626176d2c343ecfe9154f5f70f4c259152d890c3cbd",
+        "actual": "2d608ebce52dc6407a6ba626176d2c343ecfe9154f5f70f4c259152d890c3cbd",
+        "unchanged": true
+      },
+      "FeynmanCheckerboard/SumBounds.lean": {
+        "expected": "c1b8cf6cf3a53f53ccde19353f2ac876a60c3303a36e0b25fa6fdef3f5ac01a5",
+        "actual": "c1b8cf6cf3a53f53ccde19353f2ac876a60c3303a36e0b25fa6fdef3f5ac01a5",
+        "unchanged": true
+      },
+      "FeynmanCheckerboard.lean": {
+        "expected": "087bf49379ba88c86756cbd4d2e58c9223fee3f39a56b34be62b33c717b0c5d0",
+        "actual": "087bf49379ba88c86756cbd4d2e58c9223fee3f39a56b34be62b33c717b0c5d0",
+        "unchanged": true
+      },
+      "LowerAudit.lean": {
+        "expected": "0084bf2505e35bb7ed8e2fe057cae2b6ee932f944dee215191b42cf112bd11c4",
+        "actual": "0084bf2505e35bb7ed8e2fe057cae2b6ee932f944dee215191b42cf112bd11c4",
+        "unchanged": true
+      },
+      "OptimalityAudit.lean": {
+        "expected": "6e3bf03ecb9e1aaa2b906b9e56703a4ced2850bbf59a6a5793c98ede2cc87f49",
+        "actual": "6e3bf03ecb9e1aaa2b906b9e56703a4ced2850bbf59a6a5793c98ede2cc87f49",
+        "unchanged": true
+      },
+      "P0Audit.lean": {
+        "expected": "6599fe18020185aa4b15f55dd5e821ed7dee863840bef98ffeb71e95fa265ed6",
+        "actual": "6599fe18020185aa4b15f55dd5e821ed7dee863840bef98ffeb71e95fa265ed6",
+        "unchanged": true
+      },
+      "P1AAudit.lean": {
+        "expected": "aa137fcee30b0830e09f5d1bc9b9ffd47b6498c1fd7d67d8c6b5ebd3a57b6259",
+        "actual": "aa137fcee30b0830e09f5d1bc9b9ffd47b6498c1fd7d67d8c6b5ebd3a57b6259",
+        "unchanged": true
+      },
+      "QuadraticUpperAudit.lean": {
+        "expected": "e8c9ebe58dbe29971eda30d5b58b19aa890193910aded53292fdde2d86b01b68",
+        "actual": "e8c9ebe58dbe29971eda30d5b58b19aa890193910aded53292fdde2d86b01b68",
+        "unchanged": true
+      },
+      "legacy/Optimality_Standalone.lean": {
+        "expected": "5518b77245b939ac2744b3376a0198b40d741635469c40b86beecf1a271b7d1d",
+        "actual": "5518b77245b939ac2744b3376a0198b40d741635469c40b86beecf1a271b7d1d",
+        "unchanged": true
+      },
+      "standalone/FeynmanCheckerboard.lean": {
+        "expected": "621189f24d8047d53e5c7dd2ac473834b26476e880becf5f3a4f16d05dcb7050",
+        "actual": "621189f24d8047d53e5c7dd2ac473834b26476e880becf5f3a4f16d05dcb7050",
+        "unchanged": true
+      }
+    }
+  },
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "sha256_check_exit_code": 0,
+  "finished_utc": "2026-11-26T06:25:41.348460+00:00"
+}

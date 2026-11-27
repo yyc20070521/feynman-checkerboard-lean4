@@ -1,0 +1,27 @@
+module
+
+import FeynmanCheckerboard
+
+#check FeynmanCheckerboard.D_eq_coeff
+#check FeynmanCheckerboard.counterexample_d_zero
+#check FeynmanCheckerboard.parity_factorization
+#check FeynmanCheckerboard.ratio_estimates
+#check FeynmanCheckerboard.moment_data
+#check FeynmanCheckerboard.sum_error_bounds
+#check FeynmanCheckerboard.normalized_signs
+#check FeynmanCheckerboard.phase_mod8
+#check FeynmanCheckerboard.main_sign_and_nonzero
+#check FeynmanCheckerboard.main_sign_pattern
+#check FeynmanCheckerboard.main_negative_pattern
+
+#print axioms FeynmanCheckerboard.D_eq_coeff
+#print axioms FeynmanCheckerboard.parity_factorization
+#print axioms FeynmanCheckerboard.ratio_estimates
+#print axioms FeynmanCheckerboard.moment_data
+#print axioms FeynmanCheckerboard.sum_error_bounds
+#print axioms FeynmanCheckerboard.normalized_signs
+#print axioms FeynmanCheckerboard.phase_mod8
+#print axioms FeynmanCheckerboard.main_sign_and_nonzero
+#print axioms FeynmanCheckerboard.main_sign_pattern
+#print axioms FeynmanCheckerboard.main_negative_pattern
+#print axioms FeynmanCheckerboard.counterexample_d_zero

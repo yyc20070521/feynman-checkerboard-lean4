@@ -1,0 +1,4 @@
+d=32768 candidates=(170874935,170874937) Good(d,L+2)=Yes w_min=170874935
+d=32769 candidates=(341787114,341787116) Good(d,L+2)=Yes w_min=341787114
+d=45622 candidates=(331237016,331237018) Good(d,L+2)=Yes w_min=331237016
+d=73745 candidates=(1731035746,1731035748) Good(d,L+2)=No w_min=1731035748

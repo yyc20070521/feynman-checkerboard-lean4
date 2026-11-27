@@ -1,0 +1,10 @@
+module
+
+import FeynmanCheckerboard.IntegralSector
+
+#print axioms FeynmanCheckerboard.tail_numerical_bound
+#print axioms FeynmanCheckerboard.gaussian_tail_integral_le
+#print axioms FeynmanCheckerboard.gaussian_tail_dominates_integral_mul
+#print axioms FeynmanCheckerboard.tail_lt_main_budget
+#print axioms FeynmanCheckerboard.four_tail_lt_real_budget
+#print axioms FeynmanCheckerboard.integral_sector

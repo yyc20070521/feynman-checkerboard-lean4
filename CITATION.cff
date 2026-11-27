@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this Lean 4 formalization or verification code, please cite the accompanying work."
+title: "Formalized Exact Localization and Optimal Explicit Thresholds for Sign Stabilization in Feynman Checkers"
+type: software
+authors:
+  - given-names: "Yicheng"
+    family-names: "Yang"
+    affiliation: "Shanxi University, Taiyuan, Shanxi, China"
+license: Apache-2.0
+date-released: "2026-11-26"
+keywords:
+  - automated reasoning
+  - formalized mathematics
+  - Lean 4
+  - Mathlib
+  - Feynman checkerboard
+  - Gaussian asymptotics
+  - polynomial positivity certificates

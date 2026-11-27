@@ -1,0 +1,31 @@
+FeynmanCheckerboard.D (w d : ℕ) : ℤ
+FeynmanCheckerboard.B (d : ℕ) : ℕ
+FeynmanCheckerboard.H (d : ℕ) : ℕ
+FeynmanCheckerboard.wMin (d : ℕ) (hd : 1 ≤ d) : ℕ
+FeynmanCheckerboard.quadratic_upper (d : ℕ) (hd : 1 ≤ d) : FeynmanCheckerboard.wMin d hd ≤ 32 * d ^ 2
+FeynmanCheckerboard.quadratic_lower (d : ℕ) (hd : 1 ≤ d) (hlarge : 4000 ≤ d) :
+  ↑d ^ 2 / 8 - 1 < ↑(FeynmanCheckerboard.wMin d hd)
+FeynmanCheckerboard.sharp_position (d : ℕ) (hd : 1 ≤ d) (hlarge : 4000 ≤ d) :
+  |↑(FeynmanCheckerboard.wMin d hd) - FeynmanCheckerboard.sharpCenter d| < 100001
+FeynmanCheckerboard.odd_limit :
+  Tendsto (fun k => ↑(FeynmanCheckerboard.wMin (2 * k + 1) ⋯) / (2 * ↑k + 1) ^ 2) atTop (𝓝 (1 / Real.pi))
+FeynmanCheckerboard.even_limit :
+  Tendsto (fun k => ↑(FeynmanCheckerboard.wMin (2 * k + 2) ⋯) / (2 * ↑k + 2) ^ 2) atTop (𝓝 (1 / (2 * Real.pi)))
+FeynmanCheckerboard.sufficient_threshold_not_littleO (T : ℕ → ℕ)
+  (hT : ∀ᶠ (d : ℕ) in atTop, FeynmanCheckerboard.IsThreshold d (T d)) : ¬(fun d => ↑(T d)) =o[atTop] fun d => ↑d ^ 2
+'FeynmanCheckerboard.main_sign_and_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FeynmanCheckerboard.main_sign_pattern' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FeynmanCheckerboard.main_negative_pattern' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FeynmanCheckerboard.counterexample_d_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FeynmanCheckerboard.quadratic_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FeynmanCheckerboard.quadratic_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FeynmanCheckerboard.sharp_position' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FeynmanCheckerboard.odd_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FeynmanCheckerboard.even_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FeynmanCheckerboard.sufficient_threshold_not_littleO' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FeynmanCheckerboard.D_eq_fourier_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FeynmanCheckerboard.D_eq_phaseIntegral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FeynmanCheckerboard.integral_sector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FeynmanCheckerboard.gaussian_phase_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FeynmanCheckerboard.candidate_is_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FeynmanCheckerboard.OptimalThreshold.wMin_eq_public' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,41 @@
+FeynmanCheckerboard.D_eq_coeff (w d : ℕ) (hw : 1 ≤ w) :
+  FeynmanCheckerboard.D w d = ((1 - Polynomial.X ^ 2) ^ (w - 1) * (1 - Polynomial.X) ^ d).coeff (w - 1)
+FeynmanCheckerboard.counterexample_d_zero (k : ℕ) : FeynmanCheckerboard.D (4 * k + 2) 0 = 0 ∧ 2 * (4 * k + 2) % 8 = 4
+FeynmanCheckerboard.parity_factorization (m d eps : ℕ) (heps : eps ≤ 1) :
+  ↑(FeynmanCheckerboard.D (2 * m + eps + 1) d) =
+    (-1) ^ (m + eps) * ↑((2 * m + eps).choose m) * FeynmanCheckerboard.S m d eps
+FeynmanCheckerboard.ratio_estimates (m r eps : ℕ) (heps : eps ≤ 1) (hm : 0 < m) (hr : r ≤ m) :
+  FeynmanCheckerboard.ratio m r eps = ∏ j ∈ Finset.range r, (↑m - ↑j) / (↑m + ↑j + ↑eps + 1) ∧
+    (0 ≤ 1 - FeynmanCheckerboard.ratio m r eps ∧ 1 - FeynmanCheckerboard.ratio m r eps ≤ 2 * ↑r ^ 2 / ↑m) ∧
+      0 ≤ FeynmanCheckerboard.ratio m r eps - 1 + ↑r * (↑r + ↑eps) / ↑m ∧
+        FeynmanCheckerboard.ratio m r eps - 1 + ↑r * (↑r + ↑eps) / ↑m ≤ 6 * ↑r ^ 4 / ↑m ^ 2
+FeynmanCheckerboard.moment_data (d : ℕ) :
+  8 * FeynmanCheckerboard.E d = ↑d * FeynmanCheckerboard.A d - ↑d ^ 2 * FeynmanCheckerboard.C d ∧
+    8 * FeynmanCheckerboard.O d = (↑d - 2) * FeynmanCheckerboard.C d + ↑d ^ 2 * FeynmanCheckerboard.A d ∧
+      FeynmanCheckerboard.A d = 16 ^ (d / 8) * FeynmanCheckerboard.baseA (d % 8) ∧
+        FeynmanCheckerboard.C d = 16 ^ (d / 8) * FeynmanCheckerboard.baseC (d % 8)
+FeynmanCheckerboard.sum_error_bounds (m d eps : ℕ) (heps : eps ≤ 1) (hm : 0 < m) (hdm : d ≤ m) :
+  |FeynmanCheckerboard.S m d eps - ↑(FeynmanCheckerboard.phase d eps)| ≤ 2 ^ (d + 1) * ↑d ^ 2 / ↑m ∧
+    |FeynmanCheckerboard.S m d eps - ↑(FeynmanCheckerboard.phase d eps) + ↑(FeynmanCheckerboard.moment d eps) / ↑m| ≤
+      ↑(FeynmanCheckerboard.H d) / ↑m ^ 2
+FeynmanCheckerboard.normalized_signs (m d eps : ℕ) (heps : eps ≤ 1) (hd : 1 ≤ d) (hm : FeynmanCheckerboard.H d < m) :
+  0 < ↑(FeynmanCheckerboard.leading d eps) * FeynmanCheckerboard.S m d eps
+FeynmanCheckerboard.phase_mod8 (m d eps : ℕ) (heps : eps ≤ 1) (hd : 1 ≤ d) :
+  0 < (-1) ^ (m + eps) * FeynmanCheckerboard.leading d eps ↔ (2 * (2 * m + eps + 1) + d) % 8 ∈ {1, 2, 3, 4}
+FeynmanCheckerboard.main_sign_and_nonzero (d w : ℕ) (hd : 1 ≤ d) (hw : FeynmanCheckerboard.B d < w) :
+  FeynmanCheckerboard.D w d ≠ 0 ∧ (FeynmanCheckerboard.D w d > 0 ↔ (2 * w + d) % 8 ∈ {1, 2, 3, 4})
+FeynmanCheckerboard.main_sign_pattern (d w : ℕ) (hd : 1 ≤ d) (hw : FeynmanCheckerboard.B d < w) :
+  FeynmanCheckerboard.D w d > 0 ↔ (2 * w + d) % 8 ∈ {1, 2, 3, 4}
+FeynmanCheckerboard.main_negative_pattern (d w : ℕ) (hd : 1 ≤ d) (hw : FeynmanCheckerboard.B d < w) :
+  FeynmanCheckerboard.D w d < 0 ↔ (2 * w + d) % 8 ∈ {0, 5, 6, 7}
+'FeynmanCheckerboard.D_eq_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FeynmanCheckerboard.parity_factorization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FeynmanCheckerboard.ratio_estimates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FeynmanCheckerboard.moment_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FeynmanCheckerboard.sum_error_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FeynmanCheckerboard.normalized_signs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FeynmanCheckerboard.phase_mod8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FeynmanCheckerboard.main_sign_and_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FeynmanCheckerboard.main_sign_pattern' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FeynmanCheckerboard.main_negative_pattern' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FeynmanCheckerboard.counterexample_d_zero' depends on axioms: [propext, Classical.choice, Quot.sound]

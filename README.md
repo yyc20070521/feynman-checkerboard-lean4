@@ -14,10 +14,10 @@ In the unit-mass one-dimensional Feynman checkerboard model, the real amplitude 
 
 $$D(w,d) = \sum_{j=0}^{w-1} (-1)^j \binom{w-1}{j}\binom{w+d-1}{j},$$
 
-and eventually obeys a strict modulo-eight sign rule $\operatorname{Good}(d,w) \iff s(d,w)\,D(w,d) > 0$. Writing $w_{\min}(d)$ for the exact least integer width beyond which $\operatorname{Good}(d,w)$ holds for all $w > w_{\min}(d)$, this Lean 4 development proves:
+and eventually obeys a strict modulo-eight sign rule $\mathrm{Good}(d,w) \iff s(d,w)\,D(w,d) > 0$. Writing $w_{\min}(d)$ for the exact least integer width beyond which $\mathrm{Good}(d,w)$ holds for all $w > w_{\min}(d)$, this Lean 4 development proves:
 
 1. **Uniform Corrected Gaussian Approximation (Theorem 3.1 & Lemma 3.3):** An explicit real-variable estimate with uniform remainder $\le 1{,}300{,}000 / N^2$ ($N = w - 1 + d/2$), avoiding complex contour deformation.
-2. **Strict Two-Candidate Lattice Localization (Theorem 1.1):** For every $d \ge 32768$, $w_{\min}(d) \in \{L_d, L_d + 2\}$, decided by a single exact integer sign query without floating-point arithmetic, together with an executable rational-enclosure procedure (`thresholdQuery20_correct` on $32768 \le d \le 10^9$).
+2. **Strict Two-Candidate Lattice Localization (Theorem 1.1):** For every $d \ge 32768$, $w_{\min}(d) \in \lbrace L_d, L_d + 2 \rbrace$, decided by a single exact integer sign query without floating-point arithmetic, together with an executable rational-enclosure procedure (`thresholdQuery20_correct` on $32768 \le d \le 10^9$).
 3. **All-Offset Optimal Upper Bound (Theorem 1.2 & Corollary 1.3):** For every $d \ge 1$, $w_{\min}(d) \le \lfloor c_d d^2 \rfloor$ where $c_d = 1/\pi$ for odd $d$ and $c_d = 1/(2\pi)$ for even $d$, combining the analytic bound for $d \ge 257$ with $512$ infinite-tail integer polynomial positivity certificates for $1 \le d \le 256$ verified directly inside the Lean 4 kernel (`decide +kernel`), plus asymptotic optimality of both leading constants.
 
 ### Principal Lean 4 Declarations (`namespace FeynmanCheckerboard`)
